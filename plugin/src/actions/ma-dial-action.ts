@@ -151,7 +151,7 @@ export abstract class MaDialAction<S extends MaKeySettings> extends SingletonAct
             const s = ctx.queue?.state ?? ctx.player.playback_state;
             state = s === "playing" ? "playing" : s === "paused" ? "paused" : "idle";
         } else {
-            [out, state] = this.notReady();
+            [out, state] = [notReadyStrip(this.t.bind(this), (inst.settings as JsonObject).stripBackground === "transparent"), notReadyState()];
         }
         const media = ctx?.player.current_media;
         piBridge.updatePreview(id, {
@@ -207,15 +207,12 @@ export abstract class MaDialAction<S extends MaKeySettings> extends SingletonAct
         }
     }
 
-    private notReady(): [StripRender, KeyPreviewState] {
-        return [notReadyStrip(this.t.bind(this)), notReadyState()];
-    }
 }
 
 /** The dial's picture while MA-C isn't ready: connecting, set up, auth failed, offline or no player. */
-export function notReadyStrip(t: (key: string) => string): StripRender {
+export function notReadyStrip(t: (key: string) => string, transparent = false): StripRender {
     const g = maConnection.globalSettings;
-    const msg = (icon: string, color: string, label: string) => ({ image: stripImage([mdi(icon, 20, 26, 48, color), ...(label ? [text(84, 57, label, { size: 17, weight: "bold", color, maxWidth: 110 })] : [])]) });
+    const msg = (icon: string, color: string, label: string) => ({ image: stripImage([mdi(icon, 20, 26, 48, color), ...(label ? [text(84, 57, label, { size: 17, weight: "bold", color, maxWidth: 110 })] : [])], transparent ? "none" : undefined) });
     if (!maConnection.loaded) return msg(ICONS.connecting, "#777", "");
     if (!g.maUrl || !g.maToken) return msg(ICONS.connecting, "#9a9aa0", t("key.setup"));
     if (maConnection.state === "auth_failed") return msg(ICONS.offline, "#e57373", t("key.auth_failed"));

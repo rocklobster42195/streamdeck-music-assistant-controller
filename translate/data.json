@@ -238,6 +238,8 @@
     "pi.dial_controls": "Bedienung",
     "pi.dial_volume_rotate": "Drehen: Lautstärke · Drücken: stumm · Tippen: Preset (halten speichert die aktuelle Lautstärke)",
     "pi.dial_track_rotate": "Drehen: spulen · Drücken: nächster Titel · Tippen: Play / Pause",
+    "pi.strip_background": "Hintergrund",
+    "pi.strip_hint": "Der eigene Hintergrund des Touchstrips scheint durch, solange dieses Dial nicht im Panorama mitmacht (unter „Panorama“ abhaken); sonst liegt der Effekt darüber.",
     "pi.dial_step": "Schritt pro Raste",
     "pi.dial_seek_step": "Spulen pro Raste",
     "pi.show_volume_text": "Lautstärke und Name",
@@ -576,6 +578,8 @@
     "pi.dial_controls": "Controls",
     "pi.dial_volume_rotate": "Rotate: volume · Push: mute · Touch: preset (hold to save the current volume)",
     "pi.dial_track_rotate": "Rotate: seek · Push: next track · Touch: play / pause",
+    "pi.strip_background": "Background",
+    "pi.strip_hint": "The touch strip's own background shows through, as long as this dial does not take part in the Panorama (untick it under Panorama); otherwise the effect is on top.",
     "pi.dial_step": "Step per tick",
     "pi.dial_seek_step": "Seek per tick",
     "pi.show_volume_text": "Volume and name",
@@ -3790,6 +3794,38 @@
      "label": "Track",
      "where": "settings",
      "file": "plugin/de.boriskemper.music-assistant-controller.sdPlugin/ui/track-dial.html"
+    }
+   ]
+  },
+  {
+   "key": "pi.strip_background",
+   "group": "pi",
+   "usedIn": [
+    {
+     "label": "Group Volume",
+     "where": "settings",
+     "file": "plugin/de.boriskemper.music-assistant-controller.sdPlugin/ui/group-volume-dial.html"
+    },
+    {
+     "label": "Volume",
+     "where": "settings",
+     "file": "plugin/de.boriskemper.music-assistant-controller.sdPlugin/ui/volume-dial.html"
+    }
+   ]
+  },
+  {
+   "key": "pi.strip_hint",
+   "group": "pi",
+   "usedIn": [
+    {
+     "label": "Group Volume",
+     "where": "settings",
+     "file": "plugin/de.boriskemper.music-assistant-controller.sdPlugin/ui/group-volume-dial.html"
+    },
+    {
+     "label": "Volume",
+     "where": "settings",
+     "file": "plugin/de.boriskemper.music-assistant-controller.sdPlugin/ui/volume-dial.html"
     }
    ]
   },

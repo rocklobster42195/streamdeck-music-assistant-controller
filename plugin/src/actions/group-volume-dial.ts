@@ -2,7 +2,7 @@ import streamDeck, { action } from "@elgato/streamdeck";
 import type { Player } from "music-assistant-client";
 import { maConnection } from "../ma/connection";
 import { groupLeader, groupMembers, isGrouped } from "../ma/groups";
-import { LatestSender, glide, stripImage, text, scrimBox, textWidth } from "@rocklobster42195/streamdeck-kit";
+import { LatestSender, glide, stripImage, text, scrimBox, textWidth, type StripBackground } from "@rocklobster42195/streamdeck-kit";
 import type { GaugeStyle } from "../render/key-image";
 import { volumeGauge } from "../render/volume-gauge";
 import { markedText } from "../render/marked-text";
@@ -17,6 +17,8 @@ type GroupVolumeDialSettings = MaKeySettings & {
     preset?: number;
     /** Volume as a ring (default) or a pie; the pie has no room for the number, so it moves to the header. */
     gauge?: GaugeStyle;
+    /** "transparent": the touch strip's own background shows through (an effect behind the dial wins). */
+    stripBackground?: StripBackground;
 };
 
 const MUTED = "#ff8a8a";
@@ -56,7 +58,8 @@ export class GroupVolumeDial extends MaDialAction<GroupVolumeDialSettings> {
         // On an effect background, darken only behind the number and the text (not the whole strip)
         const w = Math.max(head.width, textWidth(leaderName, 14, { bold: true, maxWidth: 96 }), footer ? textWidth(footer, 12, { bold: isPie, maxWidth: 96 }) : 0) + 12;
         const scrim = gauge.scrim + scrimBox(94, 18, w, footer ? 56 : 38);
-        return { image: stripImage(parts, undefined, this.backdrop(ctx, scrim)) };
+        const backdrop = this.backdrop(ctx, scrim);
+        return { image: stripImage(parts, settings.stripBackground === "transparent" && !backdrop ? "none" : undefined, backdrop) };
     }
 
     protected override async rotate({ ma, player, settings }: PlayerContext<GroupVolumeDialSettings>, ticks: number): Promise<void> {

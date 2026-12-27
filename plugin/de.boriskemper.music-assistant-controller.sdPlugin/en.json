@@ -226,6 +226,8 @@
 			"dial_controls": "Controls",
 			"dial_volume_rotate": "Rotate: volume · Push: mute · Touch: preset (hold to save the current volume)",
 			"dial_track_rotate": "Rotate: seek · Push: next track · Touch: play / pause",
+			"strip_background": "Background",
+			"strip_hint": "The touch strip's own background shows through, as long as this dial does not take part in the Panorama (untick it under Panorama); otherwise the effect is on top.",
 			"dial_step": "Step per tick",
 			"dial_seek_step": "Seek per tick",
 			"show_volume_text": "Volume and name",

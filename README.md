@@ -205,6 +205,11 @@ Providers that can't be browsed are hidden automatically.
 - **Source:** Switches a player to one of its inputs (e.g. Line-in on a Sonos Five, or TV). The key lights up while that input is active. Only inputs you can actually select are offered.
 - **Cast Dashboard:** Shows a Music Assistant dashboard ("Now playing", "Party" or "Music quiz") on a screen that Music Assistant knows, such as a Chromecast TV. Press again to take it down.
 
+### Transparent backgrounds
+
+- **Keys:** *Background of all keys* in the settings of every key. With **Transparent**, the background picture of your Stream Deck page shows through, and symbols and texts get a soft shadow. A key showing a cover stays as it is.
+- **Volume and Group Volume dial:** *Background* in the settings window. With **Transparent**, the touch strip's own background shows through while the dial does not take part in the Panorama.
+
 ### Status on the keys
 
 When a key can't do its job, it tells you: **Setup** means connection details are missing, **Offline** means the server is not reachable (MA-C reconnects automatically), **Token?** means the token was rejected, and **No player** means no player is selected or the player is gone.

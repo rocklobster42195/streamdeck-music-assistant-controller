@@ -29,7 +29,7 @@ export class VolumeDial extends VolumeDialAction<VolumeDialSettings> {
             mutedLabel: () => streamDeck.i18n.t("key.muted").toUpperCase(),
             noPlayerLabel: () => streamDeck.i18n.t("key.volume"),
             migrate: migrateVolumeDial,
-            unavailable: () => (maConnection.ma?.isConnected && maConnection.loaded ? undefined : notReadyStrip(streamDeck.i18n.t).image),
+            unavailable: (s) => (maConnection.ma?.isConnected && maConnection.loaded ? undefined : notReadyStrip(streamDeck.i18n.t, s.stripBackground === "transparent").image),
             onShown: (a, s) => this.joinRow(a, s),
             onSettings: (a, s) => {
                 this.inRows.set(a.id, s);

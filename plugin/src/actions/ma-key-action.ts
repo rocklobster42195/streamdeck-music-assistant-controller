@@ -11,7 +11,7 @@ import type { MusicAssistantClient, Player, PlayerMedia, PlayerQueue } from "mus
 import { maConnection } from "../ma/connection";
 import { piBridge } from "@rocklobster42195/streamdeck-kit/bridge";
 import type { KeyPreview, KeyPreviewState } from "../pi/protocol";
-import { CoverFader, type CoverFrame } from "@rocklobster42195/streamdeck-kit";
+import { CoverFader, type CoverFrame, FeedbackPainter } from "@rocklobster42195/streamdeck-kit";
 import { mdiPath } from "@rocklobster42195/streamdeck-kit/mdi";
 import { ICONS, renderKeyImage, withIconTint, withKeyMarker } from "../render/key-image";
 import { coverAccent } from "../render/cover-color";
@@ -52,7 +52,7 @@ export type KeyRender = {
     preview?: Partial<Pick<KeyPreview, "track" | "state">>;
 };
 
-type Instance<S extends JsonObject> = { action: KeyAction<S>; settings: S; lastRender?: string; lastTitle?: string; previewAt?: number; previewKey?: string };
+type Instance<S extends JsonObject> = { action: KeyAction<S>; settings: S; /** The way to the deck, with the keys' background (black or transparent). */ painter: FeedbackPainter; lastRender?: string; lastTitle?: string; previewAt?: number; previewKey?: string };
 
 /** An open PI's key preview doesn't need every animation frame (the Stream Deck app shows the key live). */
 const PREVIEW_EVERY_MS = 1000;
@@ -96,11 +96,14 @@ export abstract class MaKeyAction<S extends MaKeySettings> extends SingletonActi
             ev.payload.settings = { ...ev.payload.settings, keyColor: "cover" };
             void ev.action.setSettings(ev.payload.settings);
         }
-        this.instances.set(ev.action.id, { action: ev.action, settings: ev.payload.settings });
+        const { action } = ev;
+        this.instances.get(action.id)?.painter.dispose();
+        this.instances.set(action.id, { action, settings: ev.payload.settings, painter: new FeedbackPainter((image) => action.setImage(image)) });
         this.render(ev.action.id);
     }
 
     override onWillDisappear(ev: WillDisappearEvent<S>): void {
+        this.instances.get(ev.action.id)?.painter.dispose();
         this.instances.delete(ev.action.id);
         this.covers.forget(ev.action.id);
         piBridge.forget(ev.action.id);
@@ -188,7 +191,7 @@ export abstract class MaKeyAction<S extends MaKeySettings> extends SingletonActi
         const signature = `${title}\n${out.image}`;
         if (signature === inst.lastRender) return;
         inst.lastRender = signature;
-        void inst.action.setImage(out.image);
+        inst.painter.draw(out.image);
         // Titles rarely change; don't resend them with every animation frame
         if (title !== inst.lastTitle) {
             inst.lastTitle = title;

@@ -1,6 +1,6 @@
 import streamDeck from "@elgato/streamdeck";
 import { MusicAssistantClient, type ConnectionState, type MaEvent, type MediaPalette, type PlaybackState, type Player, type PlayerMedia, type PlayerQueue, type QueueItem, currentElapsed } from "music-assistant-client";
-import { OptimisticStore } from "@rocklobster42195/streamdeck-kit";
+import { OptimisticStore, setKeyBackground } from "@rocklobster42195/streamdeck-kit";
 import { PlayingHold } from "./playing-hold";
 import { skipIndex, TrackAdvance } from "./track-advance";
 
@@ -14,6 +14,8 @@ export type GlobalSettings = {
     othersMayControlPlayers?: boolean;
     /** "When a call starts on this computer", per player (the kit's CallReaction). */
     callReaction?: Record<string, string>;
+    /** The background of all keys: "black" (default) or "transparent". */
+    keyBackground?: string;
 };
 
 /** Value of an action's `playerId` setting that means "follow the active player". */
@@ -312,6 +314,7 @@ class MaConnection {
         const prev = this.settings;
         this.settings = settings ?? {};
         this.settingsLoaded = true;
+        setKeyBackground(this.settings.keyBackground);
         const connectionChanged = prev.maUrl !== this.settings.maUrl || prev.maToken !== this.settings.maToken || !this.client;
         if (connectionChanged) this.reconnect();
         this.emit();

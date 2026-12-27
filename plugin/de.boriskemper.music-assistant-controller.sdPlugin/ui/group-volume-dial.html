@@ -31,6 +31,14 @@
     <pi-range setting="preset" min="0" max="100" step="1" default="20" unit="%" label="pi.vol_preset_value"></pi-range>
   </pi-section>
 
+  <pi-section class="pi-win" title="pi.strip_background">
+    <pi-choice setting="stripBackground" default="black" columns="2" data-options='[
+      {"value":"black","label":"kit.key_background_black"},
+      {"value":"transparent","label":"kit.key_background_transparent"}
+    ]'></pi-choice>
+    <div class="pi-hint pi-padded" data-show-when="stripBackground=transparent" data-i18n="pi.strip_hint"></div>
+  </pi-section>
+
   <pi-panorama class="pi-win"></pi-panorama>
 
 

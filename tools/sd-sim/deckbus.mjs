@@ -37,6 +37,8 @@ const sim = await startSim({ language: "en", globalSettings: { maUrl: ma.url, ma
 try {
     const dials = [0, 1, 2, 3].map((column) => sim.add("panorama-dial", { background: "boing-ball" }, { column, controller: "Encoder" }));
     await sim.waitFor(() => !!simMac(), 15000, "MA-C on the bus");
+    // The peer shows up a moment before its state does
+    await sim.waitFor(() => !!simMac()?.state.status?.online, 15000, "MA-C online");
     check("MA-C joins the bus with its status", !!simMac()?.state.status?.online, JSON.stringify(simMac()?.state.status));
 
     // "actions": where MA-C's dials sit, with their effect; the source sees them as its neighbours

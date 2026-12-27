@@ -226,6 +226,8 @@
 			"dial_controls": "Bedienung",
 			"dial_volume_rotate": "Drehen: Lautstärke · Drücken: stumm · Tippen: Preset (halten speichert die aktuelle Lautstärke)",
 			"dial_track_rotate": "Drehen: spulen · Drücken: nächster Titel · Tippen: Play / Pause",
+			"strip_background": "Hintergrund",
+			"strip_hint": "Der eigene Hintergrund des Touchstrips scheint durch, solange dieses Dial nicht im Panorama mitmacht (unter „Panorama“ abhaken); sonst liegt der Effekt darüber.",
 			"dial_step": "Schritt pro Raste",
 			"dial_seek_step": "Spulen pro Raste",
 			"show_volume_text": "Lautstärke und Name",
