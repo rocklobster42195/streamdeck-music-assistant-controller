@@ -208,7 +208,7 @@ Providers that can't be browsed are hidden automatically.
 ### Transparent backgrounds
 
 - **Keys:** *Background of all keys* in the settings of every key. With **Transparent**, the background picture of your Stream Deck page shows through, and symbols and texts get a soft shadow. A key showing a cover stays as it is.
-- **Volume and Group Volume dial:** *Background* in the settings window. With **Transparent**, the touch strip's own background shows through while the dial does not take part in the Panorama.
+- **Volume and Group Volume dial:** *Background* in the settings window. With **Transparent**, the touch strip's own background shows through, and rings and texts get a soft shadow. A Panorama effect is drawn over it.
 
 ### Status on the keys
 

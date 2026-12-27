@@ -45,10 +45,15 @@ try {
     check("transparent: the plain keys lose their ground and get a shadow", all(plain, shadow), list(plain, shadow));
     check("keys filled with a cover or a colour stay", !Object.values(filled).some(shadow), list(filled, shadow));
     check("the chosen dials have no ground, the others keep it", !Object.values(open).some(dark) && all(closed, dark), list({ ...open, ...closed }, dark));
+    check("the open dials have a soft shadow instead", Object.values(open).every((id) => strip(id).includes("strip-shadow")) && !strip(closed.black).includes("strip-shadow"));
     await sim.snapshot(out, "01-transparent");
     fs.mkdirSync(path.join(out, "svg"), { recursive: true });
     for (const [n, id] of Object.entries({ ...plain, ...filled })) fs.writeFileSync(path.join(out, "svg", `key-${n}.svg`), svg(id));
     for (const [n, id] of Object.entries({ ...open, ...closed })) fs.writeFileSync(path.join(out, "svg", `dial-${n}.svg`), strip(id));
+    for (const id of Object.values(open)) sim.setSettings(id, { ...sim.state.slots.get(id).settings, panorama: { effect: "particles", settings: {}, stamp: Date.now() }, panoramaMember: true });
+    await sim.sleep(1500);
+    check("in a Panorama the effect runs over the open background", Object.values(open).every((id) => strip(id).includes("clip-path=") && !dark(id) && !strip(id).includes("strip-shadow")));
+    for (const [n, id] of Object.entries(open)) fs.writeFileSync(path.join(out, "svg", `fx-${n}.svg`), strip(id));
     sim.setGlobalSettings({ ...sim.state.globalSettings, keyBackground: "black" });
     await sim.sleep(500);
     check("and black again", !Object.values(plain).some(shadow), list(plain, shadow));

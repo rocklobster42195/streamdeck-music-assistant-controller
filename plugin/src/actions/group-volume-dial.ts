@@ -17,7 +17,7 @@ type GroupVolumeDialSettings = MaKeySettings & {
     preset?: number;
     /** Volume as a ring (default) or a pie; the pie has no room for the number, so it moves to the header. */
     gauge?: GaugeStyle;
-    /** "transparent": the touch strip's own background shows through (an effect behind the dial wins). */
+    /** "transparent": the touch strip's own background shows through. */
     stripBackground?: StripBackground;
 };
 
@@ -59,7 +59,7 @@ export class GroupVolumeDial extends MaDialAction<GroupVolumeDialSettings> {
         const w = Math.max(head.width, textWidth(leaderName, 14, { bold: true, maxWidth: 96 }), footer ? textWidth(footer, 12, { bold: isPie, maxWidth: 96 }) : 0) + 12;
         const scrim = gauge.scrim + scrimBox(94, 18, w, footer ? 56 : 38);
         const backdrop = this.backdrop(ctx, scrim);
-        return { image: stripImage(parts, settings.stripBackground === "transparent" && !backdrop ? "none" : undefined, backdrop) };
+        return { image: stripImage(parts, settings.stripBackground === "transparent" ? "none" : undefined, backdrop, settings.stripBackground === "transparent" && !backdrop) };
     }
 
     protected override async rotate({ ma, player, settings }: PlayerContext<GroupVolumeDialSettings>, ticks: number): Promise<void> {
